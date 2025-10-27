@@ -18,13 +18,24 @@ function App() {
   const [quantity, setQuantity] = useState(1);
   const [isFavorite, setIsFavorite] = useState(false);
   const { track, distinct } = useAnalytics();
+
+  // Track distinct user and page load
   useEffect(() => {
+    const pageLoadStart = performance.now();
+
     distinct({
       userId: "user-123",
       email: "user@example.com",
       plan: "premium",
     });
-  });
+
+    // Track page load
+    track(AnalyticsEventType.PAGE_LOAD, {
+      page: window.location.pathname,
+      loadTime: Math.round(pageLoadStart),
+      userAgent: navigator.userAgent,
+    });
+  }, []);
 
   // Track product view on page load
   useEffect(() => {
@@ -39,6 +50,19 @@ function App() {
       inStock: true,
     });
   }, []);
+
+  // Track time on page
+  useEffect(() => {
+    const startTime = Date.now();
+
+    return () => {
+      const timeSpent = Math.round((Date.now() - startTime) / 1000);
+      track(AnalyticsEventType.TIME_ON_PAGE, {
+        seconds: timeSpent,
+        page: window.location.pathname,
+      });
+    };
+  }, [track]);
 
   const handleQuantityChange = (
     _delta: number,

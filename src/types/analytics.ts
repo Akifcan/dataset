@@ -2,6 +2,8 @@
 export const AnalyticsEventType = {
   // Page Events
   PAGE_VIEW: "page_view",
+  PAGE_LOAD: "page_load",
+  TIME_ON_PAGE: "time_on_page",
   PRODUCT_VIEW: "product_view",
 
   // Product Interaction Events
@@ -98,4 +100,15 @@ export interface RelatedProductClickEventData extends BaseEventData {
   clickedProductName: string;
   currentProductId: string;
   position: number;
+}
+
+export interface PageLoadEventData extends BaseEventData {
+  page: string;
+  loadTime?: number;
+  userAgent?: string;
+}
+
+export interface TimeOnPageEventData extends BaseEventData {
+  seconds: number;
+  page: string;
 }
