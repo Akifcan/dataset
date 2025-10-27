@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
-import { trackImageChange } from "../lib/analytics";
+import { useAnalytics, AnalyticsEventType } from "../lib/analytics";
 import { MOCK_PRODUCT_DATA } from "../constants/mockData";
 
 interface ProductGalleryProps {
@@ -12,13 +12,14 @@ interface ProductGalleryProps {
 export default function ProductGallery({ images, productName }: ProductGalleryProps) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [direction, setDirection] = useState(0);
+  const { track } = useAnalytics();
 
   const handleImageChange = (fromIndex: number, toIndex: number, newDirection: number) => {
     setDirection(newDirection);
     setSelectedImage(toIndex);
 
     // Track image change
-    trackImageChange({
+    track(AnalyticsEventType.PRODUCT_IMAGE_CHANGE, {
       productId: MOCK_PRODUCT_DATA.sku,
       productName: MOCK_PRODUCT_DATA.name,
       fromImageIndex: fromIndex,

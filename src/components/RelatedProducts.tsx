@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Card } from "./ui/card";
 import type { RelatedProduct } from "../types/product";
 import { ShoppingBag } from "lucide-react";
-import { trackRelatedProductClick } from "../lib/analytics";
+import { useAnalytics, AnalyticsEventType } from "../lib/analytics";
 import { MOCK_PRODUCT_DATA } from "../constants/mockData";
 
 interface RelatedProductsProps {
@@ -10,9 +10,11 @@ interface RelatedProductsProps {
 }
 
 export default function RelatedProducts({ products }: RelatedProductsProps) {
+  const { track } = useAnalytics();
+
   const handleProductClick = (product: RelatedProduct, index: number) => {
     // Track related product click
-    trackRelatedProductClick({
+    track(AnalyticsEventType.RELATED_PRODUCT_CLICK, {
       clickedProductId: product.id.toString(),
       clickedProductName: product.name,
       currentProductId: MOCK_PRODUCT_DATA.sku,

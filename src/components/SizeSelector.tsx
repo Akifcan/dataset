@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { trackSizeSelect } from "../lib/analytics";
+import { useAnalytics, AnalyticsEventType } from "../lib/analytics";
 import { MOCK_PRODUCT_DATA } from "../constants/mockData";
 
 interface SizeSelectorProps {
@@ -13,11 +13,13 @@ export default function SizeSelector({
   selectedSize,
   onSizeSelect,
 }: SizeSelectorProps) {
+  const { track } = useAnalytics();
+
   const handleSizeClick = (size: string) => {
     onSizeSelect(size);
 
     // Track size selection
-    trackSizeSelect({
+    track(AnalyticsEventType.SIZE_SELECT, {
       productId: MOCK_PRODUCT_DATA.sku,
       productName: MOCK_PRODUCT_DATA.name,
       selectedSize: size,

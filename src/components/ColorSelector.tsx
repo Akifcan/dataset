@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import type { Color } from "../types/product";
-import { trackColorSelect } from "../lib/analytics";
+import { useAnalytics, AnalyticsEventType } from "../lib/analytics";
 import { MOCK_PRODUCT_DATA } from "../constants/mockData";
 
 interface ColorSelectorProps {
@@ -15,11 +15,13 @@ export default function ColorSelector({
   selectedColor,
   onColorSelect,
 }: ColorSelectorProps) {
+  const { track } = useAnalytics();
+
   const handleColorClick = (colorName: string) => {
     onColorSelect(colorName);
 
     // Track color selection
-    trackColorSelect({
+    track(AnalyticsEventType.COLOR_SELECT, {
       productId: MOCK_PRODUCT_DATA.sku,
       productName: MOCK_PRODUCT_DATA.name,
       selectedColor: colorName,

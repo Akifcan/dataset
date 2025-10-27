@@ -10,17 +10,25 @@ import QuickInfoCards from "./components/QuickInfoCards";
 import ProductTabs from "./components/ProductTabs";
 import RelatedProducts from "./components/RelatedProducts";
 import { MOCK_PRODUCT_DATA } from "./constants/mockData";
-import { trackProductView } from "./lib/analytics";
+import { useAnalytics, AnalyticsEventType } from "./lib/analytics";
 
 function App() {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [isFavorite, setIsFavorite] = useState(false);
+  const { track, distinct } = useAnalytics();
+  useEffect(() => {
+    distinct({
+      userId: "user-123",
+      email: "user@example.com",
+      plan: "premium",
+    });
+  });
 
   // Track product view on page load
   useEffect(() => {
-    trackProductView({
+    track(AnalyticsEventType.PRODUCT_VIEW, {
       productId: MOCK_PRODUCT_DATA.sku,
       productName: MOCK_PRODUCT_DATA.name,
       category: MOCK_PRODUCT_DATA.category,

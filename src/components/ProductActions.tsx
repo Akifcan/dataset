@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button";
 import { Heart, Minus, Plus, ShoppingCart } from "lucide-react";
-import { trackQuantityChange, trackAddToCart, trackWishlist } from "../lib/analytics";
+import { useAnalytics, AnalyticsEventType } from "../lib/analytics";
 import { MOCK_PRODUCT_DATA } from "../constants/mockData";
 
 interface ProductActionsProps {
@@ -23,11 +23,13 @@ export default function ProductActions({
   onFavoriteToggle,
   onAddToCart,
 }: ProductActionsProps) {
+  const { track } = useAnalytics();
+
   const handleQuantityChange = (delta: number) => {
     const newQuantity = Math.max(1, quantity + delta);
 
     // Track quantity change
-    trackQuantityChange({
+    track(AnalyticsEventType.QUANTITY_CHANGE, {
       productId: MOCK_PRODUCT_DATA.sku,
       productName: MOCK_PRODUCT_DATA.name,
       oldQuantity: quantity,
@@ -39,7 +41,7 @@ export default function ProductActions({
 
   const handleAddToCart = () => {
     // Track add to cart
-    trackAddToCart({
+    track(AnalyticsEventType.ADD_TO_CART, {
       productId: MOCK_PRODUCT_DATA.sku,
       productName: MOCK_PRODUCT_DATA.name,
       size: selectedSize,
@@ -56,11 +58,14 @@ export default function ProductActions({
     const newFavoriteState = !isFavorite;
 
     // Track wishlist action
-    trackWishlist({
-      productId: MOCK_PRODUCT_DATA.sku,
-      productName: MOCK_PRODUCT_DATA.name,
-      isAdded: newFavoriteState,
-    });
+    track(
+      newFavoriteState ? AnalyticsEventType.ADD_TO_WISHLIST : AnalyticsEventType.REMOVE_FROM_WISHLIST,
+      {
+        productId: MOCK_PRODUCT_DATA.sku,
+        productName: MOCK_PRODUCT_DATA.name,
+        isAdded: newFavoriteState,
+      }
+    );
 
     onFavoriteToggle(newFavoriteState);
   };

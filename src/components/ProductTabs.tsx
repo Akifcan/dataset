@@ -5,7 +5,7 @@ import { Separator } from "./ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Star, Truck, RefreshCw } from "lucide-react";
 import type { Review } from "../types/product";
-import { trackTabChange } from "../lib/analytics";
+import { useAnalytics, AnalyticsEventType } from "../lib/analytics";
 
 interface ProductTabsProps {
   reviews: Review[];
@@ -13,10 +13,11 @@ interface ProductTabsProps {
 
 export default function ProductTabs({ reviews }: ProductTabsProps) {
   const [activeTab, setActiveTab] = useState("description");
+  const { track } = useAnalytics();
 
   const handleTabChange = (newTab: string) => {
     // Track tab change
-    trackTabChange({
+    track(AnalyticsEventType.TAB_CHANGE, {
       fromTab: activeTab,
       toTab: newTab,
     });
