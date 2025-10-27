@@ -24,13 +24,19 @@ function App() {
       productId: MOCK_PRODUCT_DATA.sku,
       productName: MOCK_PRODUCT_DATA.name,
       category: MOCK_PRODUCT_DATA.category,
-      price: parseFloat(MOCK_PRODUCT_DATA.price.replace(/\./g, "").replace(",", ".")),
+      price: parseFloat(
+        MOCK_PRODUCT_DATA.price.replace(/\./g, "").replace(",", ".")
+      ),
       currency: "TRY",
       inStock: true,
     });
   }, []);
 
-  const handleQuantityChange = (delta: number, oldQuantity: number, newQuantity: number) => {
+  const handleQuantityChange = (
+    _delta: number,
+    _oldQuantity: number,
+    newQuantity: number
+  ) => {
     setQuantity(newQuantity);
   };
 
@@ -56,7 +62,10 @@ function App() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-16"
         >
-          <ProductGallery images={MOCK_PRODUCT_DATA.images} productName={MOCK_PRODUCT_DATA.name} />
+          <ProductGallery
+            images={MOCK_PRODUCT_DATA.images}
+            productName={MOCK_PRODUCT_DATA.name}
+          />
 
           <motion.div
             initial={{ opacity: 0, x: 50 }}
