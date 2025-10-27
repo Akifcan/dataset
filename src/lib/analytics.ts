@@ -48,7 +48,7 @@ export function useAnalytics() {
 
       // Send to Hardal SDK
       try {
-        await hardalTrack(eventType, eventData);
+        await hardalTrack(`akifcan_${eventType}`, eventData);
         console.log(`✅ Event sent to Hardal: ${eventType}`);
       } catch (error) {
         console.error(`❌ Failed to send event to Hardal: ${eventType}`, error);
