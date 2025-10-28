@@ -74,20 +74,21 @@ export default function ProductActions({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.8 }}
-      className="space-y-4"
+      className="space-y-3"
     >
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        {/* Quantity Selector */}
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="flex items-center border-2 border-gray-300 rounded-xl bg-white shadow-sm"
+          className="flex items-center justify-center border-2 border-gray-300 rounded-xl bg-white shadow-sm"
         >
           <motion.button
             onClick={() => handleQuantityChange(-1)}
             whileHover={{ scale: 1.1, backgroundColor: "#f3f4f6" }}
             whileTap={{ scale: 0.9 }}
-            className="p-3 rounded-l-xl transition-colors"
+            className="p-2.5 sm:p-3 rounded-l-xl transition-colors"
           >
-            <Minus className="w-5 h-5" />
+            <Minus className="w-4 h-4 sm:w-5 sm:h-5" />
           </motion.button>
           <AnimatePresence mode="wait">
             <motion.span
@@ -96,7 +97,7 @@ export default function ProductActions({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 20, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="px-6 py-3 font-bold text-lg"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 font-bold text-base sm:text-lg min-w-[60px] text-center"
             >
               {quantity}
             </motion.span>
@@ -105,34 +106,36 @@ export default function ProductActions({
             onClick={() => handleQuantityChange(1)}
             whileHover={{ scale: 1.1, backgroundColor: "#f3f4f6" }}
             whileTap={{ scale: 0.9 }}
-            className="p-3 rounded-r-xl transition-colors"
+            className="p-2.5 sm:p-3 rounded-r-xl transition-colors"
           >
-            <Plus className="w-5 h-5" />
+            <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
           </motion.button>
         </motion.div>
 
+        {/* Add to Cart Button */}
         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex-1">
           <Button
             size="lg"
-            className="w-full text-lg py-6 bg-gradient-to-r from-black to-gray-800 hover:from-gray-800 hover:to-black shadow-lg"
+            className="w-full text-sm sm:text-base lg:text-lg py-3 sm:py-5 lg:py-6 bg-gradient-to-r from-black to-gray-800 hover:from-gray-800 hover:to-black shadow-lg"
             onClick={handleAddToCart}
           >
             <motion.div
-              className="flex items-center gap-2"
+              className="flex items-center justify-center gap-2"
               whileHover={{ x: 5 }}
               transition={{ type: "spring", stiffness: 400 }}
             >
-              <ShoppingCart className="w-5 h-5" />
-              Sepete Ekle
+              <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="whitespace-nowrap">Sepete Ekle</span>
             </motion.div>
           </Button>
         </motion.div>
 
+        {/* Favorite Button */}
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Button
             size="lg"
             variant="outline"
-            className="py-6 border-2 shadow-sm"
+            className="w-full sm:w-auto py-3 sm:py-5 lg:py-6 border-2 shadow-sm"
             onClick={handleFavoriteToggle}
           >
             <motion.div
@@ -147,7 +150,7 @@ export default function ProductActions({
               transition={{ duration: 0.5 }}
             >
               <Heart
-                className={`w-6 h-6 transition-colors ${
+                className={`w-5 h-5 sm:w-6 sm:h-6 transition-colors ${
                   isFavorite ? "fill-red-500 text-red-500" : ""
                 }`}
               />

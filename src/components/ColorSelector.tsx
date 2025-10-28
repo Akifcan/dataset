@@ -33,8 +33,8 @@ export default function ColorSelector({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.6 }}
     >
-      <h3 className="font-semibold mb-3 text-lg">Renk Seçimi</h3>
-      <div className="flex gap-4">
+      <h3 className="font-semibold mb-3 text-base sm:text-lg">Renk Seçimi</h3>
+      <div className="flex flex-wrap gap-3 sm:gap-4">
         {colors.map((color, index) => (
           <motion.button
             key={color.name}
@@ -44,8 +44,8 @@ export default function ColorSelector({
             transition={{ delay: 0.7 + index * 0.1, type: "spring", stiffness: 200 }}
             whileHover={{ scale: 1.15, rotate: 5 }}
             whileTap={{ scale: 0.9 }}
-            className={`relative w-14 h-14 rounded-full transition-all ${
-              selectedColor === color.name ? "ring-4 ring-black ring-offset-2" : ""
+            className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-full transition-all ${
+              selectedColor === color.name ? "ring-2 sm:ring-4 ring-black ring-offset-2" : ""
             }`}
             title={color.name}
           >

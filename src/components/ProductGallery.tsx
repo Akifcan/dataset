@@ -131,7 +131,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
         </div>
       </div>
 
-      <div className="grid grid-cols-5 gap-3">
+      <div className="grid grid-cols-4 md:grid-cols-5 gap-2 md:gap-3">
         {images.map((image, index) => (
           <motion.button
             key={index}

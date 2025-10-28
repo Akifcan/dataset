@@ -28,7 +28,7 @@ const cards = [
 
 export default function QuickInfoCards() {
   return (
-    <div className="grid grid-cols-3 gap-4 pt-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4">
       {cards.map((card, index) => {
         const Icon = card.icon;
         return (
@@ -40,20 +40,20 @@ export default function QuickInfoCards() {
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
           >
-            <Card className="p-5 text-center shadow-md hover:shadow-xl transition-shadow">
+            <Card className="p-4 sm:p-5 text-center shadow-md hover:shadow-xl transition-shadow">
               <motion.div
                 initial={{ scale: 0, rotate: -180 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ delay: 1.2 + index * 0.1, type: "spring", stiffness: 200 }}
-                className={`${card.bgColor} w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3`}
+                className={`${card.bgColor} w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3`}
               >
-                <Icon className={`w-6 h-6 ${card.color}`} />
+                <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${card.color}`} />
               </motion.div>
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.3 + index * 0.1 }}
-                className="text-sm font-semibold mb-1"
+                className="text-xs sm:text-sm font-semibold mb-1"
               >
                 {card.title}
               </motion.p>

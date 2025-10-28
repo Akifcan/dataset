@@ -31,8 +31,8 @@ export default function SizeSelector({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.4 }}
     >
-      <h3 className="font-semibold mb-3 text-lg">Beden Seçimi</h3>
-      <div className="grid grid-cols-8 gap-2">
+      <h3 className="font-semibold mb-3 text-base sm:text-lg">Beden Seçimi</h3>
+      <div className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-8 gap-2">
         {sizes.map((size, index) => (
           <motion.button
             key={size}
@@ -42,7 +42,7 @@ export default function SizeSelector({
             transition={{ delay: 0.5 + index * 0.05, type: "spring", stiffness: 200 }}
             whileHover={{ scale: 1.1, y: -3 }}
             whileTap={{ scale: 0.95 }}
-            className={`py-3 px-3 border-2 rounded-xl transition-all font-semibold ${
+            className={`py-2 sm:py-3 px-2 sm:px-3 border-2 rounded-xl transition-all font-semibold text-sm sm:text-base ${
               selectedSize === size
                 ? "border-black bg-black text-white shadow-lg"
                 : "border-gray-300 hover:border-gray-500 bg-white hover:bg-gray-50"
