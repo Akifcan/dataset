@@ -11,11 +11,11 @@ export const MOCK_PRODUCT_DATA: ProductData = {
   stockStatus: "Stokta var",
   sku: "NK-AM270-BLK-42",
   images: [
-    "https://placehold.co/600x600/EEE/999?text=Nike+Shoe+1",
-    "https://placehold.co/600x600/EEE/999?text=Nike+Shoe+2",
-    "https://placehold.co/600x600/EEE/999?text=Nike+Shoe+3",
-    "https://placehold.co/600x600/EEE/999?text=Nike+Shoe+4",
-    "https://placehold.co/600x600/EEE/999?text=Nike+Shoe+5",
+    "/shoe-1.jpg",
+    "/shoe-2.jpg",
+    "/shoe-3.jpg",
+    "/shoe-4.jpg",
+    "/shoe-5.jpg",
   ],
   sizes: ["38", "39", "40", "41", "42", "43", "44", "45"],
   colors: [
