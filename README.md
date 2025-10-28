@@ -1,3 +1,10 @@
+```
+curl -X GET \
+  'https://app.usehardal.com/api/websites/cmh4lut1e0008i90xj6hivu5r/engine/get-report?tableName=report_cmh4lut1e0008i90xj6hivu5r_Untitled_Report_1761655904940' \
+  -H 'Authorization: Bearer 530f5d792d8ec058eb14c933d748edef0033e9a18e66de70133a242a3a7bd932' \
+  -H 'Content-Type: application/json'
+```
+
 ## Cookie Consent
 
 ### Overview
