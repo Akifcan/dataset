@@ -1,6 +1,7 @@
 import { useRef, useCallback } from "react";
 import { useHardal } from "hardal/react";
 import type { AnalyticsEventTypeValue, BaseEventData } from "../types/analytics";
+import { hasConsent } from "./cookies";
 
 // Re-export for convenience
 export { AnalyticsEventType } from "../types/analytics";
@@ -17,7 +18,8 @@ let sessionId = generateSessionId();
 // Custom Analytics Hook
 export function useAnalytics() {
   const { track: hardalTrack, distinct: hardalDistinct } = useHardal();
-  const isEnabledRef = useRef(true);
+  // Check cookie consent before enabling analytics
+  const isEnabledRef = useRef(hasConsent());
 
   // Get base event data
   const getBaseEventData = useCallback((): BaseEventData => {

@@ -9,6 +9,7 @@ import ProductActions from "./components/ProductActions";
 import QuickInfoCards from "./components/QuickInfoCards";
 import ProductTabs from "./components/ProductTabs";
 import RelatedProducts from "./components/RelatedProducts";
+import CookieConsent from "./components/CookieConsent";
 import { MOCK_PRODUCT_DATA } from "./constants/mockData";
 import { useAnalytics, AnalyticsEventType } from "./lib/analytics";
 
@@ -189,6 +190,9 @@ function App() {
         }}
         className="fixed bottom-20 left-20 w-96 h-96 bg-gradient-to-br from-blue-200/20 to-cyan-200/20 rounded-full blur-3xl -z-10"
       />
+
+      {/* Cookie Consent Banner */}
+      <CookieConsent />
     </div>
   );
 }
