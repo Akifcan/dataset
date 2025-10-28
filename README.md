@@ -344,8 +344,8 @@ npm run preview
 ### Environment Variables
 Create a `.env` file:
 ```env
-VITE_HARDAL_WEBSITE_ID=your_website_id
-VITE_HARDAL_HOST_URL=your_hardal_host_url
+VITE_HARDAL_WEBSITE_ID=cmh4lut1e0008i90xj6hivu5r
+VITE_HARDAL_HOST_URL=https://cmh4lut1e0008i90xj6hivu5r-signal.usehardal.com
 ```
 
 ---
